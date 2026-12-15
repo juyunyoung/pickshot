@@ -17,6 +17,7 @@
 - 저장소: github.com/juyunyoung/pickshot (비공개), 커밋 이메일 `yunyoung.ju@gmail.com` (저장소 로컬 설정)
 - 구성: `app/`(TanStack Start + React 19 + Capacitor 8) · `admin/`(Next.js 15) · `supabase/`(마이그레이션·Storage·Edge Functions)
 - AI: Gemini (새 키 발급)
+- 시작 범위: 0~2단계 (기반 → 친구 집 → 프레임)
 - 키: 각 폴더 `.env.local`에만 (커밋 금지). 소셜 로그인 키는 Supabase 대시보드 > Authentication > Providers
 - 로그인: 구글·애플·카카오·페이스북 + 이메일 가입. SNS 게시: 인스타그램·페이스북·쓰레드 (로그인과 별개 연결)
 
