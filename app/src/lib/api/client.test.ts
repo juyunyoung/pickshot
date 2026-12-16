@@ -45,7 +45,7 @@ describe('api', () => {
 
   it('네트워크 오류는 연결 확인 문구', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))
-    const err = await api('/users/me', {}, fetchMock).catch((e) => e)
+    const err = (await api('/users/me', {}, fetchMock).catch((e: unknown) => e)) as ApiError
     expect(err).toBeInstanceOf(ApiError)
     expect(err.message).toBe('인터넷 연결을 확인해 주세요.')
   })
