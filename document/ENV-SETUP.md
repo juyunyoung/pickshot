@@ -1,60 +1,68 @@
-# 키(환경변수) 세팅 방법
+# 키·환경 세팅 방법 (Firebase · Cloud Run)
 
-> ⚠️ 2026-12-16 기술 구성 변경(Supabase → Firebase·Cloud Run)으로 이 문서의 Supabase 관련 내용은 갱신 전이에요. 최신 구조는 [architecture/README.md](./architecture/README.md)를 보세요.
+- 2026-12-16 기술 구성 변경(Supabase → Firebase·Cloud Run)에 맞춰 새로 썼어요. 구조는 [architecture/README.md](./architecture/README.md).
+- 키를 채팅·코드·문서에 붙여넣지 않는다. `.env.local`, `google-services.json`, `GoogleService-Info.plist`, 서비스 계정 키는 커밋 금지 (`.gitignore`에 걸려 있음)
 
-키 값은 각 폴더의 `.env.local`에만 넣는다. `.env.local`은 `.gitignore`에 걸려 있어서 커밋되지 않는다.
-키를 채팅·코드·문서에 붙여넣지 않는다.
+## 0. 키 없이 먼저 보기
 
-## 1. 키 발급
+| 대상 | 방법 |
+|---|---|
+| 앱 화면 | `cd app && npm run dev:mock` (가짜 로그인·가짜 서버) |
+| 서버 | Firebase 에뮬레이터 + `local` 프로필 → [server/README.md](../server/README.md) |
 
-### Supabase (새 프로젝트)
-1. https://supabase.com/dashboard → New project (이름: `pickshot`, 리전: Northeast Asia (Seoul))
-2. Project Settings → API에서 아래 값 확인
-   - Project URL → `SUPABASE_URL`
-   - anon(또는 publishable) key → `SUPABASE_ANON_KEY` (공개 값, 앱에 들어가도 됨 — 보안은 RLS가 담당)
-   - service_role(또는 secret) key → `SUPABASE_SERVICE_ROLE_KEY` (**비밀**, 서버에서만)
+## 1. Firebase 프로젝트 (`pickshot-dev`)
 
-### Gemini (새 키)
-1. https://aistudio.google.com/apikey → Create API key
-2. → `GEMINI_API_KEY` (**비밀**, 서버에서만)
-3. 기존 cartoonhouse에 노출된 키는 같은 화면에서 삭제
+1. https://console.firebase.google.com → 프로젝트 추가 → ID `pickshot-dev` (GCP 프로젝트도 같이 생김)
+2. 결제 계정 연결 (Cloud Run·Secret Manager 사용, 무료 한도 안에서 시작)
+3. **Firestore** → 데이터베이스 만들기 → 위치 `asia-northeast3 (서울)`, 프로덕션 모드
+4. **Storage** → 시작하기 → 같은 위치. 버킷 이름을 서버 `USER_BUCKET` 에 넣는다
+5. 규칙 배포: `cd server && firebase deploy --only firestore:rules,firestore:indexes,storage --project pickshot-dev` (전부 차단 규칙)
 
-### 소셜 로그인 (구글·애플·카카오·페이스북)
-- 각 서비스에서 받은 키는 `.env.local`이 아니라 **Supabase 대시보드 > Authentication > Providers**에 넣는다
-- 준비 순서는 [AUTH-SNS.md](./AUTH-SNS.md) 5장
+## 2. 로그인 제공자 (Firebase 콘솔 > Authentication > 로그인 방법)
 
-### SNS 게시용 메타 앱 (인스타그램·페이스북·쓰레드)
-1. https://developers.facebook.com → 앱 만들기 → 페이스북 로그인 · 인스타그램 · 쓰레드 제품 추가
-2. 앱 ID·시크릿 → `META_APP_ID` / `META_APP_SECRET`, 인스타그램 → `INSTAGRAM_APP_*`, 쓰레드 → `THREADS_APP_*` (**비밀**, 서버에서만, app만)
+| 제공자 | 할 일 |
+|---|---|
+| 이메일/비밀번호 | 사용 설정 |
+| Google | 사용 설정. Android 앱의 SHA-1 지문 등록(프로젝트 설정 > 내 앱) |
+| Apple | 사용 설정. Apple Developer에서 Sign in with Apple 켜기 (iOS 필수) |
+| Facebook | developers.facebook.com 앱 ID·시크릿 입력. 앱의 `rgcfaIncludeFacebook = true` + 페이스북 앱 ID 리소스 추가 후 사용 |
+| 카카오 | Firebase 제공자 아님. developers.kakao.com 앱 만들기 → **앱 ID(숫자)** 를 서버 `KAKAO_APP_ID` 에. 앱 쪽 카카오 SDK 연결은 다음 작업 |
 
-## 2. `.env.local` 만들기
+[AUTH-SNS.md](./AUTH-SNS.md) 의 합집합·교집합 설명은 그대로 유효 (저장 위치만 Firestore `users`)
+
+## 3. 앱 (`app/.env.local`)
 
 ```bash
-cp ~/pickshot/app/.env.example ~/pickshot/app/.env.local
-cp ~/pickshot/admin/.env.example ~/pickshot/admin/.env.local
+cp app/.env.example app/.env.local
 ```
-그다음 각 `.env.local`을 열어 값을 채운다.
 
-| 변수 | app | admin | 공개 여부 |
-|---|---|---|---|
-| Supabase URL | `VITE_SUPABASE_URL` | `NEXT_PUBLIC_SUPABASE_URL` | 공개 |
-| Supabase anon key | `VITE_SUPABASE_ANON_KEY` | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 공개 |
-| Supabase service role key | `SUPABASE_SERVICE_ROLE_KEY` | `SUPABASE_SERVICE_ROLE_KEY` | **비밀** |
-| Gemini API key | `GEMINI_API_KEY` | `GEMINI_API_KEY` | **비밀** |
-| 메타 앱 (페이스북·인스타그램·쓰레드) | `META_APP_*`, `INSTAGRAM_APP_*`, `THREADS_APP_*` | – | **비밀** |
+| 변수 | 어디서 | 비고 |
+|---|---|---|
+| `VITE_API_BASE_URL` | 로컬 `http://localhost:8080` / Cloud Run 주소 | |
+| `VITE_FIREBASE_API_KEY` 등 5개 | Firebase 콘솔 > 프로젝트 설정 > 내 앱 > **웹 앱** 추가 > SDK 설정 | 공개 값 |
+| `VITE_FIREBASE_AUTH_EMULATOR_URL` | 에뮬레이터 쓸 때만 `http://127.0.0.1:9099` | |
 
-> 비밀 값에는 `VITE_` / `NEXT_PUBLIC_` 접두사를 절대 붙이지 않는다. 붙이면 앱 코드에 그대로 노출된다.
+네이티브 설정 파일 (커밋 금지):
+- Android: 내 앱 > Android 앱 추가(`com.daljoalab.pickshot`) → `google-services.json` 을 `app/android/app/` 에
+- iOS: iOS 앱 추가(같은 번들 ID) → `GoogleService-Info.plist` 를 Xcode로 `App/App/` 에 추가, 구글 로그인용 `REVERSED_CLIENT_ID` 를 URL Types에 추가
+- 그다음 `npm run build:android` / `build:ios`
 
-## 3. 코드에서 읽는 곳
+> `VITE_` 값은 앱 코드에 그대로 들어간다. 비밀 키는 절대 `VITE_` 로 넣지 않는다.
 
-| 파일 | 내용 |
+## 4. 서버 (Cloud Run)
+
+| 환경변수 | 값 |
 |---|---|
-| `app/src/lib/env.ts` | 앱 공개 값 (`env.supabaseUrl`, `env.supabaseAnonKey`) |
-| `app/src/lib/env.server.ts` | 앱 서버 함수용 비밀 값 (`getGeminiApiKey()`, `getSupabaseServiceRoleKey()`, `getMetaApp()`, `getInstagramApp()`, `getThreadsApp()`) — `createServerFn` 핸들러 안에서만 호출 |
-| `admin/lib/env.ts` | 관리자 웹 공개·비밀 값 |
+| `SPRING_PROFILES_ACTIVE` | `dev` |
+| `FIREBASE_PROJECT_ID` | `pickshot-dev` (dev 프로필 기본값) |
+| `USER_BUCKET` | 사용자 버킷 |
+| `KAKAO_APP_ID` | 카카오 앱 ID |
+| `ADMIN_ORIGIN` | 관리자 웹 주소 (2단계) |
 
-값이 비어 있으면 어떤 변수가 빠졌는지 오류 메시지로 알려준다.
+- 키 파일 없음: Cloud Run 서비스 계정 권한(Firestore 사용자, Storage 객체 관리자, Firebase 인증 관리자, Secret 접근자)으로 접근
+- 비밀 값(2단계 Gemini, 5단계 메타 앱)은 **Secret Manager** → Cloud Run 환경변수로 연결
+- 배포 명령은 [server/README.md](../server/README.md)
 
-## 4. 운영 배포
-- `.env.local`은 내 PC 개발용. 운영(Cloud Run)에서는 서비스 환경변수(비밀 값은 Secret Manager)로 같은 이름을 넣는다.
-- 앱의 `VITE_` 값은 빌드할 때 코드에 들어가므로, 빌드 환경(Cloud Build)에도 넣어야 한다.
+## 5. Gemini (2단계부터)
+
+https://aistudio.google.com/apikey → 새 키 → Secret Manager `GEMINI_API_KEY`. 예전 cartoonhouse에 노출된 키는 삭제.
