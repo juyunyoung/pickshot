@@ -1,5 +1,7 @@
 # 키(환경변수) 세팅 방법
 
+> ⚠️ 2026-12-16 기술 구성 변경(Supabase → Firebase·Cloud Run)으로 이 문서의 Supabase 관련 내용은 갱신 전이에요. 최신 구조는 [architecture/README.md](./architecture/README.md)를 보세요.
+
 키 값은 각 폴더의 `.env.local`에만 넣는다. `.env.local`은 `.gitignore`에 걸려 있어서 커밋되지 않는다.
 키를 채팅·코드·문서에 붙여넣지 않는다.
 

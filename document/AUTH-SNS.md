@@ -1,5 +1,7 @@
 # 로그인·SNS 연동 설계
 
+> ⚠️ 2026-12-16 기술 구성 변경(Supabase → Firebase·Cloud Run)으로 이 문서의 Supabase 관련 내용은 갱신 전이에요. 최신 구조는 [architecture/README.md](./architecture/README.md)를 보세요.
+
 - 작성일: 2026-10-25
 - 관련: [PRD](./PRD.md) F-01, F-02, F-16 / 스키마 `supabase/migrations/20261025120000_auth_profiles_social.sql`
 

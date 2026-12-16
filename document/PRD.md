@@ -34,7 +34,7 @@
 ### 2.1 왜 만드나
 1. **달조아랩 포트폴리오 확장** — 현재 실제 사례는 여행 앱 하나뿐. **AI 이미지 기능이 중심인 두 번째 사례**가 필요함.
 2. **덕질 앱 시장 데모·영업 자산** — 홈페이지·크몽에 "덕질 앱도 만들어요"를 추가할 때 실제로 동작하는 앱을 보여줌.
-3. **흩어진 두 앱을 하나로** — `cartoonDiary`(AI 만화 일기)와 `cartoonhouse`(만화 일기 + 친구 집 + 사진 합성)의 좋은 기능만 모아, 검증된 앱 구조(app + admin + supabase)로 **새로 만든다**. 기존 코드는 복사하지 않고 흐름만 참고.
+3. **흩어진 두 앱을 하나로** — `cartoonDiary`(AI 만화 일기)와 `cartoonhouse`(만화 일기 + 친구 집 + 사진 합성)의 좋은 기능만 모아, 검증된 구조(히바 app + admin, 기억의 캡슐 서버)로 **새로 만든다**. 기존 코드는 복사하지 않고 흐름만 참고.
 
 ### 2.2 보여주고 싶은 것 (세일즈 포인트)
 | # | 포인트 | 앱 기능 |
@@ -66,7 +66,7 @@
 ### 4.1 기능 목록
 | ID | 기능 | 설명 | 출처 | 단계 | 우선순위 |
 |---|---|---|---|---|---|
-| F-01 | 회원가입·로그인 | 구글·애플·카카오·페이스북 소셜 로그인 + 이메일 가입 (Supabase Auth) | 공통 | 0 | P0 |
+| F-01 | 회원가입·로그인 | 구글·애플·카카오·페이스북 소셜 로그인 + 이메일 가입 (Firebase Auth) | 공통 | 0 | P0 |
 | F-02 | 프로필 | 닉네임, 프로필 이미지 | 공통 | 0 | P0 |
 | F-03 | 친구 집 (최애 작품) | 작품 등록·수정·삭제 | cartoonhouse | 1 | P0 |
 | F-04 | 친구 (캐릭터) | 캐릭터 등록(이름·메모·대표 사진), 호감도, 순위 | cartoonhouse | 1 | P0 |
@@ -76,7 +76,7 @@
 | F-08 | AI 합성 사진 | 내 사진 + 캐릭터 사진 + 키워드 → 한 장 합성 | cartoonhouse | 3 | P1 |
 | F-09 | 내 아바타 만들기 | 외형 선택 → AI 얼굴 생성, 프롬프트·seed 저장 | 공통 | 4 | P1 |
 | F-10 | AI 4컷 만화 일기 | 일기 → 4컷 만화 자동 생성 | 공통 | 4 | P1 |
-| F-11 | 일기 의미 검색 | pgvector 기반 검색 | 공통 | 5 | P2 |
+| F-11 | 일기 의미 검색 | Firestore 벡터 검색 | 공통 | 5 | P2 |
 | F-12 | 기억 추출 | 일기 속 인물·장소 등 저장 → 다음 만화 일관성 | cartoonhouse | 5 | P2 |
 | F-13 | 관리자 웹 | 회원·신고·AI 사용량·프레임 템플릿·앱 업데이트 | 공통 구조 | 5 | P1 |
 | F-14 | 앱 업데이트(OTA) | 스토어 심사 없이 화면 업데이트 | 공통 구조 | 5 | P2 |
@@ -96,11 +96,11 @@
 ## 5. 기능 상세
 
 ### 5.1 회원가입·로그인 (F-01, F-02) — 상세: [AUTH-SNS.md](./AUTH-SNS.md)
-- Supabase Auth만 사용. **구글 · 애플 · 카카오 · 페이스북** 소셜 로그인 + 이메일 가입 **[확정]**
+- Firebase Authentication 사용 (카카오는 서버 커스텀 토큰). **구글 · 애플 · 카카오 · 페이스북** 소셜 로그인 + 이메일 가입 **[확정]**
   - iOS에 소셜 로그인이 있으므로 '애플로 로그인' 필수
 - 사용자 테이블 `profiles` = 각 SNS 기본정보의 **합집합** (이메일, 이름·성·표시 이름, 프로필 사진, 언어, 이메일 인증·애플 중계 주소 여부)
 - 이메일 가입 입력 = 구글·애플·카카오 기본정보의 **교집합**: 이메일 + 이름(닉네임) (+ 비밀번호, 약관 동의)
-- 가입 직후 트리거로 `profiles` 자동 생성
+- 로그인 직후 앱이 `PUT /users/me` 호출 → `users` 문서 생성
 
 ### 5.1-1 SNS 게시 (F-16) — 상세: [AUTH-SNS.md](./AUTH-SNS.md)
 - 로그인과 별개로 '마이 > SNS 연결'에서 인스타그램 · 페이스북 · 쓰레드 계정 연결
@@ -203,7 +203,7 @@
 - 진행률을 실시간으로 보여주고, 앱을 껐다 켜도 결과 유지 (7.3 참고)
 
 ### 5.9 일기 검색·기억 추출 (F-11, F-12)
-- 일기 임베딩을 pgvector에 저장해 뜻으로 검색
+- 일기 임베딩을 Firestore 벡터 필드에 저장해 뜻으로 검색
 - 일기에서 인물·반려동물·장소·물건과 외형 특징을 뽑아 `memories`/`memory_facts`에 저장 → 다음 만화에 반영
 
 ### 5.10 관리자 웹 (F-13)
@@ -238,46 +238,31 @@
 
 ---
 
-## 7. 기술 구성 [확정 — 기존 앱 구조를 따름]
+## 7. 기술 구성 [확정 — 2026-12-16 변경]
 
-### 7.1 구성
+> 상세: [architecture/README.md](./architecture/README.md) · [BACKEND](./architecture/BACKEND.md) · [APP](./architecture/APP.md) · [DB](./architecture/DB.md) · [ADMIN](./architecture/ADMIN.md)
+> 앱·관리자는 히바(`heeva2.0`) 구조, 서버·DB는 기억의 캡슐(`memory-capsule-cloud`) 구조를 따름. **Supabase는 쓰지 않음.**
+
 | 영역 | 기술 |
 |---|---|
-| 앱 (`app/`) | TanStack Start(SPA 모드) + React 19 + Vite + Tailwind v4 + shadcn/Radix + React Query, Capacitor 8로 안드로이드·iOS |
-| 관리자 웹 (`admin/`) | Next.js 15 |
-| 백엔드 (`supabase/`) | Supabase (Postgres + Auth + Storage + Realtime + Edge Functions), pgvector |
-| AI | Gemini **[확정]** (새 API 키 발급) |
-| 키 관리 | 각 폴더 `.env.local` (커밋 안 됨) → [ENV-SETUP.md](./ENV-SETUP.md) **[확정]** |
-| 배포 | Cloud Build → Cloud Run(Docker), 네이티브는 `cap sync` |
+| 앱 (`app/`) | TanStack Start(SPA) + React 19 + Vite + Tailwind v4 + shadcn + React Query, Capacitor 8 (iOS·Android 한 벌) |
+| 관리자 웹 (`admin/`) | Next.js — 콘텐츠(프레임 틀·테마·스티커·배너) 업로드, 역할별 메뉴 권한 |
+| 서버 (`server/`) | Java 21 Spring Boot 모듈형 모놀리스, Cloud Run (서울) |
+| 인증 | Firebase Authentication (카카오는 서버 커스텀 토큰) |
+| DB | Firestore (앱·관리자 직접 접근 차단, 서버만) |
+| 파일 | Cloud Storage — 사용자 버킷 비공개 + 서명 URL, 콘텐츠 버킷 |
+| 비동기·푸시 | Cloud Functions(Node) + FCM, 4단계 AI 작업은 Cloud Tasks |
+| AI | Gemini **[확정]** — 서버에서만 호출, 키는 Secret Manager |
+| 배포 | GitHub Actions → Cloud Run, 앱은 `cap sync` |
 
-- 앱 코드 규칙: 파일 기반 라우트(`src/routes`, 하단 탭 `_tabs.*.tsx`), Supabase 쿼리는 `src/services/*.service.ts`, AI 호출은 `createServerFn` (비밀 키는 핸들러 안에서만 읽기)
-- OTA: `scripts/publish-ota.ts` + `app_releases` 테이블 + `src/lib/ota/*`
+### 7.1 데이터 (주요 컬렉션) — 상세는 [DB.md](./architecture/DB.md)
+`users` · `consents` · `devices` · `houses` · `characters` · `photos`(앨범·포켓북·포토카드) · `frames` · `frame_templates` · `themes` · `ai_usage` · `app_config` · (4단계~) `diaries` · `jobs` · `memories` · `social_connections`
 
-### 7.2 데이터 (주요 테이블)
-| 테이블 | 용도 |
-|---|---|
-| `profiles` | 사용자 정보 (SNS 기본정보 합집합 + 동의 기록) — 아바타 정보는 4단계에서 추가 |
-| `social_connections` / `social_connection_tokens` / `social_posts` | SNS 게시 연결 / 토큰(서버 전용) / 게시 기록 |
-| `houses` | 친구 집 (최애 작품) |
-| `characters` | 친구 (캐릭터), 호감도 |
-| `character_photos` | 캐릭터 앨범 사진 (출처 구분, 한 줄 문장·테마 → 포켓북) |
-| `frames` / `frame_templates` | 사용자 프레임 / 관리자 제공 틀 |
-| `diaries` / `diary_panels` | 일기 / 만화 컷 |
-| `diary_embeddings` | 일기 검색용 벡터 (pgvector) |
-| `memories` / `memory_facts` | 기억 추출 결과 |
-| `jobs` | AI 작업 상태·진행률 |
-| `ai_usage` | 사용자별 AI 사용 횟수 |
-| `app_releases` | OTA 업데이트 |
-| `admin_menu_permissions` | 관리자 메뉴 권한 |
+- 소유권 검사는 서버가 Firebase UID로 (Supabase RLS 대신)
+- Storage 사용자 파일은 비공개, 서명 URL로만
 
-- **모든 테이블 `auth.uid()` 기준 RLS** (전체 공개 정책 금지)
-- Storage **비공개** 버킷: `avatars`, `characters`, `frames`, `photos`, `diaries` → 서명 URL로만 접근
-
-### 7.3 AI 작업 처리
-1. 앱이 `jobs` 테이블에 작업 등록
-2. Edge Function(또는 서버 함수)이 백그라운드로 처리하며 `jobs.status/progress` 갱신
-3. 앱은 Supabase Realtime으로 진행률 표시
-→ 서버가 재시작돼도 작업 기록이 남고, 서버를 여러 대로 늘려도 문제없음
+### 7.2 AI 작업 처리 (4단계)
+`jobs` 문서 등록 → Cloud Tasks가 서버 내부 API 호출 → 진행률 저장 → 완료 시 FCM 푸시. 앱은 `GET /jobs/{id}` 폴링으로 진행률 표시, 껐다 켜도 복원
 
 ---
 
@@ -285,8 +270,8 @@
 
 ### 8.1 보안
 - `.env` 등 비밀 값은 **절대 커밋하지 않음** (`.gitignore` 반영 완료)
-- service role key는 서버 환경변수로만, 채팅·코드에 남기지 않음
-- 인증 없는 API 없음. 남의 데이터 읽기·쓰기 불가 (RLS로 보장)
+- 서버 키(Gemini 등)는 Secret Manager로만, 채팅·코드에 남기지 않음
+- 인증 없는 API 없음. 남의 데이터 읽기·쓰기 불가 (서버가 모든 요청에서 Firebase UID로 소유권 검사, Firestore·Storage 규칙은 전부 차단)
 
 ### 8.2 저작권·초상권
 - 캐릭터 이미지는 사용자가 직접 올린 것만 사용
@@ -308,14 +293,14 @@
 | 기존 문제 | 픽샷에서의 처리 |
 |---|---|
 | 만화 컷 수 1로 하드코딩 | 4컷 고정, 테스트로 확인 |
-| AI 작업 상태가 서버 메모리에만 | `jobs` 테이블 + Realtime |
-| 친구 집 API 경로 불일치·라우트 순서 버그 | 서비스 레이어에서 Supabase 직접 조회 |
-| 인증 없는 API 다수 | 전 테이블 RLS |
+| AI 작업 상태가 서버 메모리에만 | `jobs` 문서 + 폴링·푸시 |
+| 친구 집 API 경로 불일치·라우트 순서 버그 | 서버 API 하나로 통일, OpenAPI 타입 생성 |
+| 인증 없는 API 다수 | 전 API Firebase 인증 필수 + 소유권 검사 |
 | AI 안전 필터 해제 | 기본값 유지 |
-| 저장소 이름·실제 서비스 불일치로 조용한 실패 | Supabase Storage 하나로 통일, 실패 시 오류 표시 |
+| 저장소 이름·실제 서비스 불일치로 조용한 실패 | Cloud Storage 하나로 통일, 실패 시 오류 표시 |
 | ORM·스키마 ID 타입 불일치 | 마이그레이션 하나를 기준으로 타입 생성 |
 | `.env` 커밋·키 노출 | 커밋 금지, 새 키 발급 |
-| 가짜 로그인·공개 버킷·`USING (true)` RLS | Supabase Auth, 비공개 버킷, `auth.uid()` RLS |
+| 가짜 로그인·공개 버킷·`USING (true)` RLS | Firebase Auth, 비공개 버킷, 서버 소유권 검사 |
 
 ---
 
@@ -330,11 +315,11 @@
 
 | 단계 | 내용 | 결과물 |
 |---|---|---|
-| 0. 기반 | 새 앱 뼈대 생성(기존 코드 복사 없이 흐름만 참고), Supabase 스키마·RLS·버킷, 로그인, 프로필 | 로그인되는 빈 앱 |
+| 0. 기반 | 새 앱·서버 뼈대 생성(기존 코드 복사 없이 흐름만 참고), Firebase·Firestore 규칙·버킷, Cloud Run 배포, 로그인, 프로필 | 로그인되는 빈 앱 |
 | 1. 친구 집 | 작품·캐릭터 등록, 호감도·순위, 캐릭터 앨범 (AI 없음) | 핵심 덕질 기능 |
 | 2. 프레임 | 프레임 만들기 + 촬영 + AI 배경 지우기, 캐릭터 포켓북(AI 한 줄 문장), 최애 포토카드 | **신규 핵심 기능** |
 | 3. AI 합성 | 나 + 캐릭터 합성 → 앨범 저장 | |
-| 4. 만화 일기 | 아바타 생성, AI 4컷 일기 (jobs + Realtime) | |
+| 4. 만화 일기 | 아바타 생성, AI 4컷 일기 (jobs + 푸시) | |
 | 5. 마무리 | 일기 검색, 기억 추출, 관리자 웹, OTA, 스토어 준비 | 출시 |
 
 완성 후: 화면 캡처 → daljoalab.com 제작 사례 + 크몽 포트폴리오 추가
@@ -349,7 +334,7 @@
 | 2 | 앱 이름 | **확정** — 픽샷 (PickShot) |
 | 3 | 패키지명 | **확정** — `com.daljoalab.pickshot` |
 | 4 | AI 모델 | **확정** — Gemini, 새 API 키 발급 |
-| 5 | Supabase 프로젝트 | **확정** — 새로 생성, 키는 `.env.local`에 직접 입력 (채팅에 붙이지 않음) |
+| 5 | Supabase 프로젝트 | **변경** — #13에 따라 Supabase 대신 Firebase/GCP 프로젝트 사용 |
 | 6 | 시작 범위 | **확정** — 0~2단계 (기반 → 친구 집 → 프레임) |
 | 7 | 로그인 방식 | **확정** — 구글 · 애플 · 카카오 · 페이스북 + 이메일 가입, SNS 게시는 인스타그램 · 페이스북 · 쓰레드 |
 | 8 | 기존 cartoonhouse 노출 키 교체 | 사용자 확인 대기 |
@@ -357,3 +342,4 @@
 | 10 | 최애 포토카드 (F-18) | **확정** — 2단계 포함. 대사는 직접 입력 / 올린 컷 말풍선 읽기 / AI 캐릭터 말투 새 문장. 원작 대사 자동 검색은 하지 않음 |
 | 11 | 4컷 만화 일기 위치·사진 입력 | **확정** — 메인 탭 아님(위치 미정). 사진 입력: iOS 오늘 사진 자동 선별 / Android 사진 선택 화면 |
 | 12 | 내 아바타 (F-09) | **확정** — 프로필 만들 때 선택(건너뛰기 가능). 구현은 4단계 |
+| 13 | 기술 구성 | **확정** — Capacitor 앱 한 벌(히바 구조) + Cloud Run Spring Boot 서버 + Firebase(인증·Firestore·Storage·FCM)(기억의 캡슐 구조) + 관리자 웹 콘텐츠 업로드. 세부 미정 A1~A6은 [architecture/README.md](./architecture/README.md) 5장 |
