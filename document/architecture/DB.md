@@ -101,7 +101,7 @@
 | 버킷 | 공개 | 경로 |
 |---|---|---|
 | `pickshot-dev-user` | **비공개**, 서명 URL만 | `tmp/{uid}/{uploadId}` (24시간) · `users/{uid}/profile/…` · `users/{uid}/houses/{houseId}/…` · `users/{uid}/characters/{characterId}/photos/{photoId}.jpg` (+`_thumb`) · `users/{uid}/frames/{frameId}/…` |
-| `pickshot-dev-content` | 읽기 공개 [미정 A4] | `templates/…` · `themes/{key}/…` · `stickers/…` · `banners/…` · `ota/…` |
+| `pickshot-dev-content` | 읽기 공개 [확정 A4] | `templates/…` · `themes/{key}/…` · `stickers/…` · `banners/…` · `ota/…` |
 
 - 탈퇴 시 `users/{uid}/` 전체 삭제
 - 업로드 허용: jpg·png·webp·heic, 사진 20MB 이하 [제안]

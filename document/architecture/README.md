@@ -85,13 +85,13 @@ pickshot/
 | pgvector | Firestore 벡터 검색 (5단계) |
 | `.env.local`에 키 | 서버 키는 Secret Manager, 앱·관리자는 공개 설정값만 `.env.local` |
 
-## 5. 결정 필요 [미정]
+## 5. 세부 결정 [확정 2026-12-16]
 
-| # | 항목 | 제안 |
+| # | 항목 | 결정 |
 |---|---|---|
-| A1 | AI 배경 지우기(누끼) 위치 | **기기 안**(iOS Vision / Android ML Kit 피사체 분할, 자체 Capacitor 플러그인) — 무료·빠름·사진이 서버로 안 감. 대안: 서버 Gemini 이미지 편집 |
-| A2 | 카카오 로그인 방식 | 서버 커스텀 토큰 (`POST /auth/kakao`) — Identity Platform 유료 전환 불필요 |
-| A3 | 관리자 웹을 언제 만들지 | PRD는 5단계지만, 프레임 틀·포켓북 테마를 관리자가 올리므로 **2단계에 콘텐츠 메뉴만 먼저** |
-| A4 | 콘텐츠 버킷 공개 여부 | 관리자 콘텐츠(프레임 틀·테마 이미지)는 사용자 데이터가 아니므로 **공개 읽기 버킷**(나중에 CDN). 사용자 버킷은 비공개 유지 |
-| A5 | OTA(F-14) | 히바 방식 유지 (웹 번들 zip + `app_releases`), 저장 위치만 Cloud Storage로 |
-| A6 | 환경 | Firebase/GCP 프로젝트 `pickshot-dev` 하나로 시작, 출시 전 `pickshot-prod` 분리 |
+| A1 | AI 배경 지우기(누끼) 위치 | **기기 안** — iOS Vision 피사체 분리 / Android ML Kit Subject Segmentation, 자체 Capacitor 플러그인. 무료·빠름·사진이 서버로 안 감 |
+| A2 | 카카오 로그인 방식 | **서버 커스텀 토큰** (`POST /auth/kakao`) — Identity Platform 유료 전환 불필요. 카카오만 쓰는 게 아니라 구글·애플·페이스북·이메일(Firebase 기본 제공자)과 함께 씀. iOS는 소셜 로그인이 있으므로 **애플 로그인 필수** |
+| A3 | 관리자 웹 시기 | **2단계에 콘텐츠 메뉴만 먼저** (프레임 틀·테마·스티커·AI 한도·권한). 회원·신고·사용량·앱 업데이트는 5단계 |
+| A4 | 콘텐츠 버킷 | 관리자 콘텐츠는 **공개 읽기 버킷**(나중에 CDN). 사용자 버킷은 비공개 + 서명 URL 유지 |
+| A5 | OTA(F-14) | **히바 방식 유지** (웹 번들 zip + `app_releases`), 저장 위치만 Cloud Storage 콘텐츠 버킷 |
+| A6 | 환경 | **`pickshot-dev` 하나로 시작**, 출시 전 `pickshot-prod` 분리 |

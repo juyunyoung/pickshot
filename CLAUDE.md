@@ -18,6 +18,7 @@
 - 저장소: github.com/juyunyoung/pickshot (비공개), 커밋 이메일 `yunyoung.ju@gmail.com` (저장소 로컬 설정)
 - 구성: `app/`(TanStack Start + React 19 + Capacitor 8, 히바 구조) · `admin/`(Next.js, 콘텐츠 업로드) · `server/`(Java 21 Spring Boot, Cloud Run, 기억의 캡슐 구조) — Firebase 인증·Firestore·Cloud Storage·FCM. Supabase 안 씀
 - AI: Gemini (새 키 발급)
+- 아키텍처 세부: 누끼는 기기 안(자체 플러그인), 관리자 콘텐츠 메뉴는 2단계, 콘텐츠 버킷 공개 읽기, OTA 히바 방식, `pickshot-dev` 환경부터
 - 시작 범위: 0~2단계 (기반 → 친구 집 → 프레임)
 - 캐릭터 포켓북(F-17): 2단계 포함, 사진에 테마 말투 AI 한 줄 문장 → 캐릭터별 포켓북 자동 수록, 벽·문장 테마 5종(유럽풍·개그·동양식·소박·만화)
 - 최애 포토카드(F-18): 2단계 포함, 사용자가 올린 만화 컷 + 대사(직접 입력·말풍선 읽기·AI 캐릭터 말투) → 포켓북 수록, 원작 대사 자동 검색 안 함

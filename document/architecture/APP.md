@@ -16,7 +16,7 @@
 | 카메라 | 카메라 미리보기 플러그인 (웹뷰 뒤에 카메라, 앞에 프레임 겹치기) |
 | 사진 선택 | `@capacitor/camera` (Android는 Photo Picker) |
 | 오늘 사진 (iOS) | `@capacitor-community/media` 또는 자체 PhotoKit 플러그인 (4단계) |
-| 누끼 | 자체 플러그인: iOS Vision 피사체 분리 / Android ML Kit Subject Segmentation [미정 A1] |
+| 누끼 | 자체 플러그인: iOS Vision 피사체 분리 / Android ML Kit Subject Segmentation [확정 A1] |
 | 파일·공유 | `@capacitor/filesystem`, `@capacitor/share` |
 | OTA | 히바 방식 `src/lib/ota/*` (웹 번들 교체) |
 

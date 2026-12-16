@@ -342,4 +342,4 @@
 | 10 | 최애 포토카드 (F-18) | **확정** — 2단계 포함. 대사는 직접 입력 / 올린 컷 말풍선 읽기 / AI 캐릭터 말투 새 문장. 원작 대사 자동 검색은 하지 않음 |
 | 11 | 4컷 만화 일기 위치·사진 입력 | **확정** — 메인 탭 아님(위치 미정). 사진 입력: iOS 오늘 사진 자동 선별 / Android 사진 선택 화면 |
 | 12 | 내 아바타 (F-09) | **확정** — 프로필 만들 때 선택(건너뛰기 가능). 구현은 4단계 |
-| 13 | 기술 구성 | **확정** — Capacitor 앱 한 벌(히바 구조) + Cloud Run Spring Boot 서버 + Firebase(인증·Firestore·Storage·FCM)(기억의 캡슐 구조) + 관리자 웹 콘텐츠 업로드. 세부 미정 A1~A6은 [architecture/README.md](./architecture/README.md) 5장 |
+| 13 | 기술 구성 | **확정** — Capacitor 앱 한 벌(히바 구조) + Cloud Run Spring Boot 서버 + Firebase(인증·Firestore·Storage·FCM)(기억의 캡슐 구조) + 관리자 웹 콘텐츠 업로드. 세부 A1~A6도 확정(누끼 기기 안, 카카오 서버 커스텀 토큰 + 애플 로그인 필수, 관리자 콘텐츠 메뉴 2단계, 콘텐츠 버킷 공개 읽기, OTA 히바 방식, dev 환경부터) → [architecture/README.md](./architecture/README.md) 5장 |

@@ -60,8 +60,9 @@ server/src/main/java/com/daljoalab/pickshot/
 |---|---|
 | 구글·애플·페이스북 | Firebase Auth 기본 제공자. 앱은 네이티브 로그인 플러그인으로 자격 증명을 받아 Firebase에 로그인 |
 | 이메일 | Firebase 이메일/비밀번호 + 이메일 인증 메일 |
-| 카카오 | 앱이 카카오 SDK로 받은 access token → `POST /auth/kakao` → 서버가 카카오 사용자 정보 API로 확인 → Firebase **커스텀 토큰** 발급 (UID: `kakao:{id}`) |
+| 카카오 [확정 A2] | 앱이 카카오 SDK로 받은 access token → `POST /auth/kakao` → 서버가 카카오 사용자 정보 API로 확인 → Firebase **커스텀 토큰** 발급 (UID: `kakao:{id}`) |
 
+- 카카오 커스텀 토큰은 다른 로그인 수단과 함께 쓰는 방식. iOS는 애플 로그인 필수 (App Store 심사 기준)
 - 모든 API는 `Authorization: Bearer <Firebase ID token>` 필수 (예외: `/actuator/health`, `/auth/kakao`)
 - 로그인 직후 앱이 `PUT /users/me` 호출 → `users/{uid}` 생성·갱신 (SNS 기본정보 합집합은 토큰 클레임 + 앱 전달값으로)
 - 관리자: Firebase 커스텀 클레임 `role` (`admin` / `curator` 등). `/admin/**`는 클레임 + 메뉴 권한 문서로 이중 검사
