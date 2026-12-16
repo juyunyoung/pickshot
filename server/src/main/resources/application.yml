@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: pickshot-server
+  profiles:
+    default: prod
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+pickshot:
+  env: prod
+  firebase-project-id: ${FIREBASE_PROJECT_ID:}
+  user-bucket: ${USER_BUCKET:}
+  kakao-api-base-url: https://kapi.kakao.com
+  kakao-app-id: ${KAKAO_APP_ID:}
+  cors-origins:
+    - capacitor://localhost
+    - https://localhost
+    - ${ADMIN_ORIGIN:https://admin.invalid}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+pickshot:
+  env: dev
+  firebase-project-id: ${FIREBASE_PROJECT_ID:pickshot-dev}
+  user-bucket: ${USER_BUCKET:pickshot-dev-user}
+
+---
+# Firebase 에뮬레이터: firebase emulators:start 후
+#   FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 ./gradlew bootRun --args='--spring.profiles.active=local'
+spring:
+  config:
+    activate:
+      on-profile: local
+pickshot:
+  env: local
+  firebase-project-id: ${FIREBASE_PROJECT_ID:demo-pickshot}
+  user-bucket: ${USER_BUCKET:demo-pickshot-user}
+  cors-origins:
+    - capacitor://localhost
+    - https://localhost
+    - http://localhost:3000
+    - http://localhost:5173

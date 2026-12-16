@@ -7,7 +7,7 @@
 
 | 기술 | 역할 |
 |---|---|
-| Java 21 / Spring Boot 3.5.x | 단일 백엔드 (모듈형 모놀리스) |
+| Java 21 / Spring Boot 4.2.x (3.5는 2026-06 무료 지원 종료라 4로 시작) | 단일 백엔드 (모듈형 모놀리스) |
 | Gradle Wrapper | 빌드·테스트 |
 | Spring Web MVC / Validation | HTTP·DTO 검증 |
 | Spring Security + Firebase Admin SDK | Firebase ID 토큰 검증 → UID 인증 주체 |

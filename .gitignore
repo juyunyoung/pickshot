@@ -10,16 +10,30 @@
 .env
 .env.*
 !.env.example
+*-service-account*.json
+google-services.json
+GoogleService-Info.plist
 
-# Flutter / Dart
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
+# Java / Gradle
+.gradle/
 build/
+out/
+
+# Node
+node_modules/
+dist/
+.output/
+.vinxi/
+.tanstack/
+.next/
 coverage/
+*.log
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
 
 # Android
 android/.gradle/
@@ -27,13 +41,8 @@ android/local.properties
 android/key.properties
 *.jks
 *.keystore
-android/app/google-services.json
 
 # iOS
-ios/Pods/
-ios/.symlinks/
-ios/Flutter/Generated.xcconfig
-ios/Flutter/flutter_export_environment.sh
-ios/Runner/GoogleService-Info.plist
+ios/App/Pods/
 xcuserdata/
 DerivedData/
