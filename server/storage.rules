@@ -1,0 +1,9 @@
+rules_version = '2';
+// 파일은 서버가 발급한 서명 URL로만 올리고 받는다. (콘텐츠 버킷 공개 읽기는 IAM으로 따로 설정)
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
