@@ -44,17 +44,18 @@
 - 한 기능에 규칙을 **여러 개** 둘 수 있고, **모두 통과해야** 쓸 수 있다. 예: `comic` 하루 1회 + 주 3회.
 - 기준 시간대는 `Asia/Seoul` 하나로 고정 (해외 출시 때 다시 검토).
 
-## 5. 요금제 예시 (숫자는 관리자에서 바꿈) [제안]
+## 5. 요금제 [확정 — 무료 기간 기본값]
 
-| 기능 | 무료 `free` | 유료 `plus` (나중) |
+| 기능 | 무료 `free` (지금) | 유료 `plus` (나중, 예시) |
 |---|---|---|
-| `caption` | 하루 10 | 하루 50 |
-| `ocr` | 하루 10 | 하루 50 |
-| `background` | 하루 3 | 하루 20 |
-| `composite` | 하루 3 | 하루 20 |
-| `avatar` | 평생 3 | 월 10 |
-| `comic` | 주 3 | 하루 3 + 월 60 |
+| `caption` | **하루 2** | 하루 50 |
+| `ocr` | **하루 2** | 하루 50 |
+| `background` | **하루 2** | 하루 20 |
+| `composite` | **하루 2** | 하루 20 |
+| `avatar` | **하루 2** | 월 10 |
+| `comic` | **하루 2** | 하루 3 + 월 60 |
 
+- 무료 기간에는 **모든 AI 기능을 기능별로 하루 2회** 쓴다 [확정]. 유료 전환 때 `plus` 등 요금제를 추가하고 숫자는 관리자에서 바꾼다.
 - 출시 전까지는 모두 `free` 요금제. 유료는 결제(5단계 이후)가 붙을 때 연다.
 - 비용 보호용 **전체 상한**: `app_config/limits.global_daily_cap` — 서비스 전체 하루 AI 호출 수. 넘으면 모든 사용자에게 잠시 중단 안내.
 
@@ -64,9 +65,9 @@
 ```
 name: "무료", is_default: true, is_active: true, sort_order: 0
 rules: {
-  caption: [{ period: "day",  limit: 10 }],
-  comic:   [{ period: "week", limit: 3 }],
-  avatar:  [{ period: "none", limit: 3 }],
+  caption: [{ period: "day", limit: 2 }],
+  comic:   [{ period: "day", limit: 2 }],
+  avatar:  [{ period: "day", limit: 2 }],
   ...
 }
 ```
