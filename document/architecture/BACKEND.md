@@ -125,7 +125,7 @@ sequenceDiagram
 | 4컷 만화 (F-10) | 스토리보드·이미지·검수 | **비동기 작업** (4단계) | `comic` |
 
 - 안전 필터 기본값 유지. 프롬프트에 실존 인물·유명 캐릭터 이름 금지, 캐릭터 이름은 사용자가 등록한 값만
-- 횟수 제한: `ai_usage/{uid}_{yyyyMMdd}` 를 트랜잭션으로 검사·증가 → 호출 실패 시 되돌림. 한도는 `app_config`에서 관리자가 조정
+- 횟수 제한: 요금제 규칙(일·주·월·평생)을 트랜잭션으로 예약 → 성공 시 확정, 실패 시 되돌림. 한도는 관리자 `plans` 에서 조정 → [AI-QUOTA.md](./AI-QUOTA.md)
 - 사진은 서버가 Storage에서 바로 읽어 Gemini에 전달 (앱이 원본을 서버로 다시 보내지 않음)
 - 4단계 비동기 작업: `jobs/{id}` 등록 → Cloud Tasks가 `/internal/jobs/run` 호출(OIDC 서비스 계정 인증, 기억의 캡슐 내부 drain 방식) → 진행률 저장 → 완료 시 `push_outbox` → FCM. 앱은 `GET /jobs/{id}` 폴링 + 푸시
 

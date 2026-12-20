@@ -71,6 +71,7 @@ pickshot/
 | [BACKEND.md](./BACKEND.md) | 서버 모듈·API·인증·AI·파일 업로드·배포 |
 | [APP.md](./APP.md) | Capacitor 앱 구조·플러그인·화면별 구현 |
 | [DB.md](./DB.md) | Firestore 컬렉션·Storage 경로·인덱스 |
+| [AI-QUOTA.md](./AI-QUOTA.md) | AI 사용 횟수·요금제(일·주·월·평생 한도, 충전권, 차감 흐름) |
 | [ADMIN.md](./ADMIN.md) | 관리자 웹·콘텐츠 업로드·권한 |
 
 ## 4. PRD에서 바뀌는 것

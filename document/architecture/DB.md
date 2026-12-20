@@ -70,8 +70,8 @@
 ### 포켓북
 별도 컬렉션 없이 `photos` 에서 `owner_uid + character_id + caption 있음` 을 `pocket_order` 순으로 4장씩 조회 [제안]. 한 쪽 = 4칸 (PRD 확인 필요 항목)
 
-### `ai_usage/{uid}_{yyyyMMdd}`
-`caption`, `ocr`, `background`, `comic`, `composite` 카운트. 한도는 `app_config/limits`
+### AI 사용 횟수 (`plans` · `subscriptions` · `ai_usage_counters` · `ai_usage_events` · `credit_grants`)
+요금제·단위(일·주·월·평생)별 횟수 → [AI-QUOTA.md](./AI-QUOTA.md) 6장
 
 ## 4. 관리자 콘텐츠 (2단계부터) — [ADMIN.md](./ADMIN.md)
 
