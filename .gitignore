@@ -10,6 +10,7 @@
 .env
 .env.*
 !.env.example
+!app/.env.mock
 *-service-account*.json
 google-services.json
 GoogleService-Info.plist
