@@ -37,3 +37,57 @@ export interface AppConfig {
   notice: string | null
   features: Record<string, boolean>
 }
+
+/** 친구 집 (최애 작품) */
+export interface House {
+  id: string
+  title: string
+  memo: string | null
+  coverUrl: string | null
+  characterCount: number
+  createdAt: string
+}
+
+/** 친구 (캐릭터). rank 는 전체 친구 중 호감도 순위 */
+export interface Character {
+  id: string
+  houseId: string
+  name: string
+  memo: string | null
+  coverUrl: string | null
+  favorite: boolean
+  affinity: number
+  photoCount: number
+  rank: number
+  createdAt: string
+}
+
+export type PhotoSource = 'upload' | 'frame_shot' | 'composite'
+
+/** 앨범 사진. imageUrl 은 한 장 조회에서만 온다 */
+export interface Photo {
+  id: string
+  characterId: string
+  source: PhotoSource
+  thumbUrl: string
+  imageUrl: string | null
+  width: number
+  height: number
+  createdAt: string
+}
+
+export interface PhotoPage {
+  items: Photo[]
+  nextCursor: string | null
+}
+
+export interface UploadTarget {
+  url: string
+  headers: Record<string, string>
+}
+
+export interface UploadTicket {
+  uploadId: string
+  image: UploadTarget
+  thumb: UploadTarget
+}

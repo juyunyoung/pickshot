@@ -8,7 +8,7 @@
 - Firestore 보안 규칙·Storage 규칙은 **전부 차단** (`allow read, write: if false`). 서버(Admin SDK)만 접근
 - 사용자 데이터는 **최상위 컬렉션 + `owner_uid` 필드**. 서버가 모든 읽기·쓰기에서 `owner_uid == 요청 UID` 검사
 - 문서 ID: 서버가 만든 무작위 ID. 하루 단위 집계 등 정해진 키만 규칙 ID (`{uid}_{yyyyMMdd}`)
-- 공통 필드: `created_at`, `updated_at` (서버 시각), 삭제는 `deleted_at` 소프트 삭제 후 정리 작업이 영구 삭제
+- 공통 필드: `created_at`, `updated_at` (서버 시각), 사용자가 지우면 문서와 파일을 바로 삭제 (1단계 구현, 소프트 삭제 안 씀)
 - 필드 이름은 snake_case (기억의 캡슐과 동일)
 - 시각은 Timestamp, 날짜 키는 Asia/Seoul 기준
 
@@ -36,14 +36,14 @@
 ## 2. 친구 집·친구·앨범 (1단계)
 
 ### `houses/{houseId}`
-`owner_uid`, `title`, `cover_image_path`, `memo`, `character_count`
+`owner_uid`, `title`, `cover_image_path`, `cover_thumb_path`, `memo`. 친구 수는 저장하지 않고 `characters` 에서 센다
 
 ### `characters/{characterId}`
 | 필드 | 설명 |
 |---|---|
 | `owner_uid`, `house_id` | |
 | `name`, `memo` | 메모는 '만화' 테마 말투에도 사용 |
-| `cover_image_path` | 사용자가 올린 이미지만 |
+| `cover_image_path`, `cover_thumb_path` | 사용자가 올린 이미지만 |
 | `affinity` | 호감도 (서버만 증가) |
 | `is_favorite` | 최애 표시 (포토카드 대상) |
 | `photo_count`, `pocket_count` | 집계 |
@@ -60,7 +60,7 @@
 | `pocket_order` | 포켓북 정렬 키 (기본 `captioned_at`) |
 
 ### `affinity_events/{photoId}_{type}`
-호감도 중복 적립 방지 (같은 사진은 한 번). `owner_uid`, `character_id`, `type`, `points`
+호감도 중복 적립 방지 (같은 사진은 한 번). 사진을 지워도 이미 쌓인 호감도는 그대로. `owner_uid`, `character_id`, `type`, `points`
 
 ## 3. 프레임·포켓북 (2단계)
 
@@ -110,11 +110,12 @@
 
 | 컬렉션 | 필드 |
 |---|---|
-| `characters` | `owner_uid` ↑, `affinity` ↓ (순위) |
-| `characters` | `owner_uid` ↑, `house_id` ↑, `created_at` ↓ |
 | `photos` | `owner_uid` ↑, `character_id` ↑, `created_at` ↓ (앨범) |
+| `photos` | `owner_uid` ↑, `created_at` ↓ (홈 최근 사진) |
 | `photos` | `owner_uid` ↑, `character_id` ↑, `captioned_at` ↑ (포켓북) |
 | `frames` | `owner_uid` ↑, `updated_at` ↓ |
+
+`houses`(100개)·`characters`(300명)는 개수 한도가 있어 한 번에 읽고 서버에서 정렬한다 (인덱스 필요 없음).
 
 ## 8. PRD 테이블 대응
 

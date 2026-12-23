@@ -9,6 +9,7 @@ import com.daljoalab.pickshot.account.repository.UserRepository;
 import com.daljoalab.pickshot.global.exception.ApiException;
 import com.daljoalab.pickshot.global.firebase.AuthGateway;
 import com.daljoalab.pickshot.global.security.FirebasePrincipal;
+import com.daljoalab.pickshot.house.service.HouseService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -28,14 +29,16 @@ public class UserService {
     private final UserRepository users;
     private final ConsentRepository consents;
     private final DeviceRepository devices;
+    private final HouseService houses;
     private final AuthGateway authGateway;
     private final Clock clock;
 
     public UserService(UserRepository users, ConsentRepository consents, DeviceRepository devices,
-                       AuthGateway authGateway, Clock clock) {
+                       HouseService houses, AuthGateway authGateway, Clock clock) {
         this.users = users;
         this.consents = consents;
         this.devices = devices;
+        this.houses = houses;
         this.authGateway = authGateway;
         this.clock = clock;
     }
@@ -78,15 +81,15 @@ public class UserService {
     }
 
     /**
-     * 탈퇴: 상태를 deleting 으로 먼저 바꾸고, 기기·동의·회원 문서·Firebase 계정 순서로 지운다.
-     * 중간에 실패하면 남은 것은 예약 정리 작업(cleanupDeletedUsers)이 지운다.
-     * (1단계부터 집·친구·사진·파일 삭제가 여기에 추가된다)
+     * 탈퇴: 상태를 deleting 으로 먼저 바꾸고, 집·친구·앨범(파일 포함)·기기·동의·회원 문서·Firebase 계정 순서로 지운다.
+     * 중간에 실패하면 다시 탈퇴를 눌러 이어서 지울 수 있고, 남은 것은 예약 정리 작업(cleanupDeletedUsers)이 지운다.
      */
     public void deleteMe(FirebasePrincipal principal) {
         String uid = principal.uid();
         if (users.findById(uid).isPresent()) {
             users.updateStatus(uid, "deleting");
         }
+        houses.deleteAllByOwner(uid);
         devices.deleteAllByOwner(uid);
         consents.deleteAll(uid);
         users.delete(uid);

@@ -14,7 +14,7 @@
 | 로그인 | `@capacitor-firebase/authentication` (구글·애플·페이스북 네이티브) + Firebase JS SDK, 카카오 SDK 플러그인 |
 | 푸시 | `@capacitor-firebase/messaging` (FCM) |
 | 카메라 | 카메라 미리보기 플러그인 (웹뷰 뒤에 카메라, 앞에 프레임 겹치기) |
-| 사진 선택 | `@capacitor/camera` (Android는 Photo Picker) |
+| 사진 선택 | 웹 파일 선택(`<input type="file">`) — 두 OS 모두 기본 사진 선택 화면이 열림 |
 | 오늘 사진 (iOS) | `@capacitor-community/media` 또는 자체 PhotoKit 플러그인 (4단계) |
 | 누끼 | 자체 플러그인: iOS Vision 피사체 분리 / Android ML Kit Subject Segmentation [확정 A1] |
 | 파일·공유 | `@capacitor/filesystem`, `@capacitor/share` |
@@ -30,13 +30,14 @@ app/
 │  ├─ routes/                     파일 기반 라우트
 │  │  ├─ __root.tsx
 │  │  ├─ _tabs.tsx                하단 탭 레이아웃
-│  │  ├─ _tabs.home.tsx           친구 집
-│  │  ├─ _tabs.shoot.tsx          찍기 (프레임 선택·만들기, 4컷 일기 메뉴)
-│  │  ├─ _tabs.pocketbook.tsx     포켓북 (6.1 제안 반영 시)
-│  │  ├─ _tabs.album.tsx
-│  │  ├─ _tabs.my.tsx
+│  │  ├─ _tabs.home.tsx           홈 요약 (상단 버튼)
+│  │  ├─ _tabs.my.tsx             나의 계정 (상단 버튼)
+│  │  ├─ _tabs.shoot.tsx          찍기
+│  │  ├─ _tabs.keep.tsx           보관하기 (앨범·포켓북)
+│  │  ├─ _tabs.record.tsx         기록하기
+│  │  ├─ _tabs.collect.tsx        모으기
+│  │  ├─ _tabs.house.*  _tabs.character.*   작품·캐릭터 등록·상세·수정, 앨범
 │  │  ├─ auth.*.tsx               로그인·이메일 가입·약관
-│  │  ├─ house.$id.tsx  character.$id.tsx  character.$id.album.tsx
 │  │  ├─ frame.new.tsx  frame.$id.shoot.tsx
 │  │  ├─ caption.$photoId.tsx  photocard.new.tsx
 │  │  └─ pocketbook.$characterId.tsx

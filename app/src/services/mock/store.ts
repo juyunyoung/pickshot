@@ -1,5 +1,6 @@
 import type { ConsentItem, Me, UpsertMeRequest } from '~/lib/api/types'
 import { ApiError } from '~/lib/api/errors'
+import { clearMockCollection } from './collection'
 
 // 서버 없이 화면을 볼 때 쓰는 가짜 서버 (localStorage). 서버 규칙을 단순하게 흉내 낸다.
 const KEY = 'pickshot.mock.db'
@@ -56,6 +57,7 @@ export const mockServer = {
     delete db.users[uid]
     delete db.consents[uid]
     save(db)
+    clearMockCollection()
   },
   async recordConsents(uid: string, items: ConsentItem[]) {
     await delay()
