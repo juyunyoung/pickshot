@@ -34,6 +34,7 @@ pickshot:
   env: prod
   firebase-project-id: ${FIREBASE_PROJECT_ID:}
   user-bucket: ${USER_BUCKET:}
+  storage-signer: ${STORAGE_SIGNER:}
   kakao-api-base-url: https://kapi.kakao.com
   kakao-app-id: ${KAKAO_APP_ID:}
   cors-origins:

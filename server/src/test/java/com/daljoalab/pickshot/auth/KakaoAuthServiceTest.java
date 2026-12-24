@@ -20,7 +20,7 @@ class KakaoAuthServiceTest {
     AuthGateway auth = mock(AuthGateway.class);
 
     static PickshotProperties props(String env, Long appId) {
-        return new PickshotProperties(env, "p", "b", "https://kapi.kakao.com", appId, List.of());
+        return new PickshotProperties(env, "p", "b", "", "https://kapi.kakao.com", appId, List.of());
     }
 
     @Test

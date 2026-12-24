@@ -63,6 +63,33 @@ cp app/.env.example app/.env.local
 - 비밀 값(2단계 Gemini, 5단계 메타 앱)은 **Secret Manager** → Cloud Run 환경변수로 연결
 - 배포 명령은 [server/README.md](../server/README.md)
 
+### 4-1. 사진 저장소 (1단계부터, 한 번만)
+
+사진은 앱이 서버가 만든 임시 주소(서명 URL)로 버킷에 바로 올려요. 아래를 한 번 실행하면 돼요.
+`<버킷>` 은 Firebase 콘솔 > Storage 위쪽에 보이는 이름(`gs://` 뺀 부분), `<서명 계정>` 은 콘솔 > 프로젝트 설정 > 서비스 계정에 보이는 `firebase-adminsdk-...@pickshot-dev.iam.gserviceaccount.com` 이에요.
+
+```bash
+cd server
+# 앨범 조회용 인덱스 + 차단 규칙 (인덱스는 만들어지는 데 몇 분 걸려요)
+firebase deploy --only firestore:rules,firestore:indexes,storage --project pickshot-dev
+
+# 앱에서 바로 올릴 수 있게 허용 + 저장하지 않은 임시 파일은 하루 뒤 삭제
+gcloud storage buckets update gs://<버킷> --cors-file=storage-cors.json --lifecycle-file=storage-lifecycle.json --project pickshot-dev
+
+# 내 구글 계정이 서명 계정 이름으로 임시 주소를 만들 수 있게 허용
+gcloud services enable iamcredentials.googleapis.com --project pickshot-dev
+gcloud iam service-accounts add-iam-policy-binding <서명 계정> --project pickshot-dev \
+  --member="user:<내 구글 이메일>" --role="roles/iam.serviceAccountTokenCreator"
+```
+
+그다음 서버를 켤 때 두 값을 더 넣어요.
+
+```bash
+USER_BUCKET=<버킷> STORAGE_SIGNER=<서명 계정> ADMIN_ORIGIN=http://localhost:3000 SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
+```
+
+- Cloud Run에서는 `STORAGE_SIGNER` 를 비워 두고, Cloud Run 서비스 계정에 **자기 자신에 대한** `roles/iam.serviceAccountTokenCreator` 를 준다
+
 ## 5. Gemini (2단계부터)
 
 https://aistudio.google.com/apikey → 새 키 → Secret Manager `GEMINI_API_KEY`. 예전 cartoonhouse에 노출된 키는 삭제.

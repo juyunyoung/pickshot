@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { Button, ErrorText } from '~/components/ui'
+import { Button, ErrorText, PageTitle } from '~/components/ui'
 import { errorMessage } from '~/lib/api/errors'
 import { useAuth, useMe } from '~/lib/auth-context'
 import { CAPTION_THEMES } from '~/lib/themes'
@@ -49,9 +49,7 @@ function MyScreen() {
 
   return (
     <>
-      <header className="flex h-14 items-center">
-        <h1 className="text-lg font-bold">마이</h1>
-      </header>
+      <PageTitle>나의 계정</PageTitle>
 
       <section className="rounded-2xl bg-white p-5">
         <div className="flex items-center gap-4">

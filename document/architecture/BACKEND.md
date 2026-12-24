@@ -80,8 +80,9 @@ server/src/main/java/com/daljoalab/pickshot/
 | `GET /app/config` | 최소 앱 버전·공지·기능 스위치 (426 `upgrade_required` 판단) | 0 |
 | `POST /uploads` | 업로드용 서명 URL 발급 (용도·용량·형식 검사, 임시 경로) | 1 |
 | `GET·POST·PATCH·DELETE /houses` | 친구 집 | 1 |
-| `GET·POST·PATCH·DELETE /characters` | 친구, `GET /characters/ranking` 순위 | 1 |
+| `GET·POST·PATCH·DELETE /characters` | 친구, 목록이 곧 호감도 순위 (`rank` 포함) | 1 |
 | `GET·POST·DELETE /characters/{id}/photos` | 앨범 (업로드 확정 = 임시→정식 경로 이동 + 호감도) | 1 |
+| `GET /photos/recent` | 홈 최근 사진 | 1 |
 | `GET /frame-templates` · `GET /themes` | 관리자가 올린 틀·테마 목록 | 2 |
 | `GET·POST·PATCH·DELETE /frames` | 사용자 프레임 | 2 |
 | `POST /photos/{id}/caption-suggestions` | Gemini 한 줄 문장 후보 3개 (AI 횟수 차감) | 2 |
@@ -111,7 +112,7 @@ sequenceDiagram
     S-->>A: 사진 정보 + 조회용 서명 URL
 ```
 
-- 확정되지 않은 임시 파일은 Functions 예약 작업이 24시간 뒤 삭제
+- 확정되지 않은 임시 파일은 버킷 수명 주기 규칙(`server/storage-lifecycle.json`)이 하루 뒤 삭제
 - 섬네일: 앱이 올릴 때 작은 사본을 함께 올림 (서버 이미지 처리 없음) [제안]
 
 ## 6. AI 처리 [확정: Gemini·안전 필터·횟수 제한 / 제안: 세부]
@@ -135,7 +136,6 @@ sequenceDiagram
 |---|---|---|
 | `deliverPush` | `push_outbox/{id}` 생성 | FCM 발송, 실패 토큰 정리 |
 | `retryOutboxes` | 5분마다 | 미발송 푸시 재시도 |
-| `cleanupUploads` | 매일 | 확정 안 된 임시 업로드 삭제 |
 | `cleanupDeletedUsers` | 매일 | 탈퇴 사용자 파일·문서 남은 것 삭제 |
 
 ## 8. 배포·환경 [제안]

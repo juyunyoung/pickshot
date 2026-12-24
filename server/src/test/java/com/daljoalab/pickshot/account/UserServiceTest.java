@@ -10,6 +10,7 @@ import com.daljoalab.pickshot.account.service.UserService;
 import com.daljoalab.pickshot.global.exception.ApiException;
 import com.daljoalab.pickshot.global.firebase.AuthGateway;
 import com.daljoalab.pickshot.global.security.FirebasePrincipal;
+import com.daljoalab.pickshot.house.service.HouseService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -36,12 +37,13 @@ class UserServiceTest {
     UserRepository users = mock(UserRepository.class);
     ConsentRepository consents = mock(ConsentRepository.class);
     DeviceRepository devices = mock(DeviceRepository.class);
+    HouseService houses = mock(HouseService.class);
     AuthGateway auth = mock(AuthGateway.class);
     UserService service;
 
     @BeforeEach
     void setUp() {
-        service = new UserService(users, consents, devices, auth, Clock.fixed(NOW, ZoneOffset.UTC));
+        service = new UserService(users, consents, devices, houses, auth, Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     static FirebasePrincipal principal(String uid, String email, String provider) {
@@ -107,15 +109,16 @@ class UserServiceTest {
     }
 
     @Test
-    void 탈퇴는_상태변경_후_기기_동의_회원_계정_순서로_지운다() {
+    void 탈퇴는_상태변경_후_집_기기_동의_회원_계정_순서로_지운다() {
         when(users.findById("u1")).thenReturn(Optional.of(new UserDocument(
                 "u1", null, false, false, null, null, null, "a", null, "ko",
                 List.of(), "plain", "user", "active", NOW, NOW)));
 
         service.deleteMe(principal("u1", null, "password"));
 
-        InOrder order = inOrder(users, devices, consents, auth);
+        InOrder order = inOrder(users, houses, devices, consents, auth);
         order.verify(users).updateStatus("u1", "deleting");
+        order.verify(houses).deleteAllByOwner("u1");
         order.verify(devices).deleteAllByOwner("u1");
         order.verify(consents).deleteAll("u1");
         order.verify(users).delete("u1");

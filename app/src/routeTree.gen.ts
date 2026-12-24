@@ -11,15 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TabsRouteImport } from './routes/_tabs'
-import { Route as TabsAlbumRouteImport } from './routes/_tabs.album'
+import { Route as TabsCollectRouteImport } from './routes/_tabs.collect'
 import { Route as TabsHomeRouteImport } from './routes/_tabs.home'
+import { Route as TabsKeepRouteImport } from './routes/_tabs.keep'
 import { Route as TabsMyRouteImport } from './routes/_tabs.my'
-import { Route as TabsPocketbookRouteImport } from './routes/_tabs.pocketbook'
+import { Route as TabsRecordRouteImport } from './routes/_tabs.record'
 import { Route as TabsShootRouteImport } from './routes/_tabs.shoot'
 import { Route as AuthEmailRouteImport } from './routes/auth.email'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AuthProfileRouteImport } from './routes/auth.profile'
 import { Route as AuthTermsRouteImport } from './routes/auth.terms'
+import { Route as TabsCharacterNewRouteImport } from './routes/_tabs.character.new'
+import { Route as TabsHouseNewRouteImport } from './routes/_tabs.house.new'
+import { Route as TabsCharacterCharacterIdIndexRouteImport } from './routes/_tabs.character.$characterId.index'
+import { Route as TabsCharacterCharacterIdEditRouteImport } from './routes/_tabs.character.$characterId.edit'
+import { Route as TabsHouseHouseIdIndexRouteImport } from './routes/_tabs.house.$houseId.index'
+import { Route as TabsHouseHouseIdEditRouteImport } from './routes/_tabs.house.$houseId.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,9 +37,9 @@ const TabsRoute = TabsRouteImport.update({
   id: '/_tabs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TabsAlbumRoute = TabsAlbumRouteImport.update({
-  id: '/album',
-  path: '/album',
+const TabsCollectRoute = TabsCollectRouteImport.update({
+  id: '/collect',
+  path: '/collect',
   getParentRoute: () => TabsRoute,
 } as any)
 const TabsHomeRoute = TabsHomeRouteImport.update({
@@ -40,14 +47,19 @@ const TabsHomeRoute = TabsHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => TabsRoute,
 } as any)
+const TabsKeepRoute = TabsKeepRouteImport.update({
+  id: '/keep',
+  path: '/keep',
+  getParentRoute: () => TabsRoute,
+} as any)
 const TabsMyRoute = TabsMyRouteImport.update({
   id: '/my',
   path: '/my',
   getParentRoute: () => TabsRoute,
 } as any)
-const TabsPocketbookRoute = TabsPocketbookRouteImport.update({
-  id: '/pocketbook',
-  path: '/pocketbook',
+const TabsRecordRoute = TabsRecordRouteImport.update({
+  id: '/record',
+  path: '/record',
   getParentRoute: () => TabsRoute,
 } as any)
 const TabsShootRoute = TabsShootRouteImport.update({
@@ -75,83 +87,157 @@ const AuthTermsRoute = AuthTermsRouteImport.update({
   path: '/auth/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TabsCharacterNewRoute = TabsCharacterNewRouteImport.update({
+  id: '/character/new',
+  path: '/character/new',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsHouseNewRoute = TabsHouseNewRouteImport.update({
+  id: '/house/new',
+  path: '/house/new',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsCharacterCharacterIdIndexRoute =
+  TabsCharacterCharacterIdIndexRouteImport.update({
+    id: '/character/$characterId/',
+    path: '/character/$characterId/',
+    getParentRoute: () => TabsRoute,
+  } as any)
+const TabsCharacterCharacterIdEditRoute =
+  TabsCharacterCharacterIdEditRouteImport.update({
+    id: '/character/$characterId/edit',
+    path: '/character/$characterId/edit',
+    getParentRoute: () => TabsRoute,
+  } as any)
+const TabsHouseHouseIdIndexRoute = TabsHouseHouseIdIndexRouteImport.update({
+  id: '/house/$houseId/',
+  path: '/house/$houseId/',
+  getParentRoute: () => TabsRoute,
+} as any)
+const TabsHouseHouseIdEditRoute = TabsHouseHouseIdEditRouteImport.update({
+  id: '/house/$houseId/edit',
+  path: '/house/$houseId/edit',
+  getParentRoute: () => TabsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/album': typeof TabsAlbumRoute
+  '/collect': typeof TabsCollectRoute
   '/home': typeof TabsHomeRoute
+  '/keep': typeof TabsKeepRoute
   '/my': typeof TabsMyRoute
-  '/pocketbook': typeof TabsPocketbookRoute
+  '/record': typeof TabsRecordRoute
   '/shoot': typeof TabsShootRoute
   '/auth/email': typeof AuthEmailRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/profile': typeof AuthProfileRoute
   '/auth/terms': typeof AuthTermsRoute
+  '/character/new': typeof TabsCharacterNewRoute
+  '/house/new': typeof TabsHouseNewRoute
+  '/character/$characterId/edit': typeof TabsCharacterCharacterIdEditRoute
+  '/house/$houseId/edit': typeof TabsHouseHouseIdEditRoute
+  '/character/$characterId/': typeof TabsCharacterCharacterIdIndexRoute
+  '/house/$houseId/': typeof TabsHouseHouseIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/album': typeof TabsAlbumRoute
+  '/collect': typeof TabsCollectRoute
   '/home': typeof TabsHomeRoute
+  '/keep': typeof TabsKeepRoute
   '/my': typeof TabsMyRoute
-  '/pocketbook': typeof TabsPocketbookRoute
+  '/record': typeof TabsRecordRoute
   '/shoot': typeof TabsShootRoute
   '/auth/email': typeof AuthEmailRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/profile': typeof AuthProfileRoute
   '/auth/terms': typeof AuthTermsRoute
+  '/character/new': typeof TabsCharacterNewRoute
+  '/house/new': typeof TabsHouseNewRoute
+  '/character/$characterId/edit': typeof TabsCharacterCharacterIdEditRoute
+  '/house/$houseId/edit': typeof TabsHouseHouseIdEditRoute
+  '/character/$characterId': typeof TabsCharacterCharacterIdIndexRoute
+  '/house/$houseId': typeof TabsHouseHouseIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_tabs': typeof TabsRouteWithChildren
-  '/_tabs/album': typeof TabsAlbumRoute
+  '/_tabs/collect': typeof TabsCollectRoute
   '/_tabs/home': typeof TabsHomeRoute
+  '/_tabs/keep': typeof TabsKeepRoute
   '/_tabs/my': typeof TabsMyRoute
-  '/_tabs/pocketbook': typeof TabsPocketbookRoute
+  '/_tabs/record': typeof TabsRecordRoute
   '/_tabs/shoot': typeof TabsShootRoute
   '/auth/email': typeof AuthEmailRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/profile': typeof AuthProfileRoute
   '/auth/terms': typeof AuthTermsRoute
+  '/_tabs/character/new': typeof TabsCharacterNewRoute
+  '/_tabs/house/new': typeof TabsHouseNewRoute
+  '/_tabs/character/$characterId/edit': typeof TabsCharacterCharacterIdEditRoute
+  '/_tabs/house/$houseId/edit': typeof TabsHouseHouseIdEditRoute
+  '/_tabs/character/$characterId/': typeof TabsCharacterCharacterIdIndexRoute
+  '/_tabs/house/$houseId/': typeof TabsHouseHouseIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/album'
+    | '/collect'
     | '/home'
+    | '/keep'
     | '/my'
-    | '/pocketbook'
+    | '/record'
     | '/shoot'
     | '/auth/email'
     | '/auth/login'
     | '/auth/profile'
     | '/auth/terms'
+    | '/character/new'
+    | '/house/new'
+    | '/character/$characterId/edit'
+    | '/house/$houseId/edit'
+    | '/character/$characterId/'
+    | '/house/$houseId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/album'
+    | '/collect'
     | '/home'
+    | '/keep'
     | '/my'
-    | '/pocketbook'
+    | '/record'
     | '/shoot'
     | '/auth/email'
     | '/auth/login'
     | '/auth/profile'
     | '/auth/terms'
+    | '/character/new'
+    | '/house/new'
+    | '/character/$characterId/edit'
+    | '/house/$houseId/edit'
+    | '/character/$characterId'
+    | '/house/$houseId'
   id:
     | '__root__'
     | '/'
     | '/_tabs'
-    | '/_tabs/album'
+    | '/_tabs/collect'
     | '/_tabs/home'
+    | '/_tabs/keep'
     | '/_tabs/my'
-    | '/_tabs/pocketbook'
+    | '/_tabs/record'
     | '/_tabs/shoot'
     | '/auth/email'
     | '/auth/login'
     | '/auth/profile'
     | '/auth/terms'
+    | '/_tabs/character/new'
+    | '/_tabs/house/new'
+    | '/_tabs/character/$characterId/edit'
+    | '/_tabs/house/$houseId/edit'
+    | '/_tabs/character/$characterId/'
+    | '/_tabs/house/$houseId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -179,11 +265,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_tabs/album': {
-      id: '/_tabs/album'
-      path: '/album'
-      fullPath: '/album'
-      preLoaderRoute: typeof TabsAlbumRouteImport
+    '/_tabs/collect': {
+      id: '/_tabs/collect'
+      path: '/collect'
+      fullPath: '/collect'
+      preLoaderRoute: typeof TabsCollectRouteImport
       parentRoute: typeof TabsRoute
     }
     '/_tabs/home': {
@@ -193,6 +279,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsHomeRouteImport
       parentRoute: typeof TabsRoute
     }
+    '/_tabs/keep': {
+      id: '/_tabs/keep'
+      path: '/keep'
+      fullPath: '/keep'
+      preLoaderRoute: typeof TabsKeepRouteImport
+      parentRoute: typeof TabsRoute
+    }
     '/_tabs/my': {
       id: '/_tabs/my'
       path: '/my'
@@ -200,11 +293,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TabsMyRouteImport
       parentRoute: typeof TabsRoute
     }
-    '/_tabs/pocketbook': {
-      id: '/_tabs/pocketbook'
-      path: '/pocketbook'
-      fullPath: '/pocketbook'
-      preLoaderRoute: typeof TabsPocketbookRouteImport
+    '/_tabs/record': {
+      id: '/_tabs/record'
+      path: '/record'
+      fullPath: '/record'
+      preLoaderRoute: typeof TabsRecordRouteImport
       parentRoute: typeof TabsRoute
     }
     '/_tabs/shoot': {
@@ -242,23 +335,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_tabs/character/new': {
+      id: '/_tabs/character/new'
+      path: '/character/new'
+      fullPath: '/character/new'
+      preLoaderRoute: typeof TabsCharacterNewRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/house/new': {
+      id: '/_tabs/house/new'
+      path: '/house/new'
+      fullPath: '/house/new'
+      preLoaderRoute: typeof TabsHouseNewRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/character/$characterId/': {
+      id: '/_tabs/character/$characterId/'
+      path: '/character/$characterId'
+      fullPath: '/character/$characterId/'
+      preLoaderRoute: typeof TabsCharacterCharacterIdIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/character/$characterId/edit': {
+      id: '/_tabs/character/$characterId/edit'
+      path: '/character/$characterId/edit'
+      fullPath: '/character/$characterId/edit'
+      preLoaderRoute: typeof TabsCharacterCharacterIdEditRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/house/$houseId/': {
+      id: '/_tabs/house/$houseId/'
+      path: '/house/$houseId'
+      fullPath: '/house/$houseId/'
+      preLoaderRoute: typeof TabsHouseHouseIdIndexRouteImport
+      parentRoute: typeof TabsRoute
+    }
+    '/_tabs/house/$houseId/edit': {
+      id: '/_tabs/house/$houseId/edit'
+      path: '/house/$houseId/edit'
+      fullPath: '/house/$houseId/edit'
+      preLoaderRoute: typeof TabsHouseHouseIdEditRouteImport
+      parentRoute: typeof TabsRoute
+    }
   }
 }
 
 interface TabsRouteChildren {
-  TabsAlbumRoute: typeof TabsAlbumRoute
+  TabsCollectRoute: typeof TabsCollectRoute
   TabsHomeRoute: typeof TabsHomeRoute
+  TabsKeepRoute: typeof TabsKeepRoute
   TabsMyRoute: typeof TabsMyRoute
-  TabsPocketbookRoute: typeof TabsPocketbookRoute
+  TabsRecordRoute: typeof TabsRecordRoute
   TabsShootRoute: typeof TabsShootRoute
+  TabsCharacterNewRoute: typeof TabsCharacterNewRoute
+  TabsHouseNewRoute: typeof TabsHouseNewRoute
+  TabsCharacterCharacterIdEditRoute: typeof TabsCharacterCharacterIdEditRoute
+  TabsHouseHouseIdEditRoute: typeof TabsHouseHouseIdEditRoute
+  TabsCharacterCharacterIdIndexRoute: typeof TabsCharacterCharacterIdIndexRoute
+  TabsHouseHouseIdIndexRoute: typeof TabsHouseHouseIdIndexRoute
 }
 
 const TabsRouteChildren: TabsRouteChildren = {
-  TabsAlbumRoute: TabsAlbumRoute,
+  TabsCollectRoute: TabsCollectRoute,
   TabsHomeRoute: TabsHomeRoute,
+  TabsKeepRoute: TabsKeepRoute,
   TabsMyRoute: TabsMyRoute,
-  TabsPocketbookRoute: TabsPocketbookRoute,
+  TabsRecordRoute: TabsRecordRoute,
   TabsShootRoute: TabsShootRoute,
+  TabsCharacterNewRoute: TabsCharacterNewRoute,
+  TabsHouseNewRoute: TabsHouseNewRoute,
+  TabsCharacterCharacterIdEditRoute: TabsCharacterCharacterIdEditRoute,
+  TabsHouseHouseIdEditRoute: TabsHouseHouseIdEditRoute,
+  TabsCharacterCharacterIdIndexRoute: TabsCharacterCharacterIdIndexRoute,
+  TabsHouseHouseIdIndexRoute: TabsHouseHouseIdIndexRoute,
 }
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)

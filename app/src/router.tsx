@@ -21,3 +21,10 @@ declare module '@tanstack/react-router' {
     router: ReturnType<typeof getRouter>
   }
 }
+
+declare module '@tanstack/history' {
+  interface HistoryState {
+    /** 앨범에서 사진을 눌러 크게 연 상태 */
+    fromAlbum?: boolean
+  }
+}

@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * 모든 API는 Firebase ID 토큰 필수.
- * 예외: /actuator/health, POST /auth/kakao, GET /app/config, (local·dev) API 문서
+ * 예외: /actuator/health, POST /auth/kakao, GET /app/config, (local·dev) API 문서, (local) 임시 파일 저장소
  */
 @Configuration
 public class SecurityConfig {
@@ -39,6 +39,9 @@ public class SecurityConfig {
                     auth.requestMatchers(HttpMethod.POST, "/auth/kakao").permitAll();
                     auth.requestMatchers(HttpMethod.GET, "/app/config").permitAll();
                     auth.requestMatchers("/error").permitAll();
+                    if (props.isLocal()) {
+                        auth.requestMatchers("/local-storage").permitAll();
+                    }
                     if (docsOpen) {
                         auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
                     }
