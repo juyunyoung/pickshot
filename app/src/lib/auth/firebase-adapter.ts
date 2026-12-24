@@ -6,6 +6,7 @@ import {
   GoogleAuthProvider,
   OAuthProvider,
   browserLocalPersistence,
+  browserPopupRedirectResolver,
   connectAuthEmulator,
   createUserWithEmailAndPassword,
   indexedDBLocalPersistence,
@@ -38,9 +39,12 @@ function toAuthUser(u: User | null): AuthUser | null {
 
 function createAuth(): Auth {
   const app = getApps()[0] ?? initializeApp(config.firebase)
-  // 웹뷰에서는 팝업 리다이렉트 resolver 없이 IndexedDB에 로그인 상태 저장
+  // 웹뷰: 팝업 resolver 없이 IndexedDB에 로그인 상태 저장
+  // 웹: signInWithPopup에 resolver가 꼭 필요 (없으면 auth/argument-error)
+  const native = Capacitor.isNativePlatform()
   const auth = initializeAuth(app, {
-    persistence: Capacitor.isNativePlatform() ? indexedDBLocalPersistence : browserLocalPersistence,
+    persistence: native ? indexedDBLocalPersistence : browserLocalPersistence,
+    popupRedirectResolver: native ? undefined : browserPopupRedirectResolver,
   })
   auth.languageCode = 'ko'
   if (config.authEmulatorUrl) {
